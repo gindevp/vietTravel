@@ -105,7 +105,7 @@ jhipster:
     # Railway/Vercel: set CORS_ALLOWED_ORIGINS to override (comma-separated)
     allowed-origins: ${CORS_ALLOWED_ORIGINS:https://travel-premium-portal.vercel.app}
     # Optional: use patterns if you have multiple preview domains
-    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:}
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:https://travel-premium-portal.vercel.app}
     allowed-methods: '*'
     allowed-headers: '*'
     exposed-headers: 'Authorization,Link,X-Total-Count,X-${jhipster.clientApp.name}-alert,X-${jhipster.clientApp.name}-error,X-${jhipster.clientApp.name}-params'
