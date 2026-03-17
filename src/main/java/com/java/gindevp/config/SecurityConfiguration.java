@@ -4,12 +4,14 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 import com.java.gindevp.security.*;
 import com.java.gindevp.web.filter.SpaWebFilter;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer.FrameOptionsConfig;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
 import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
 import org.springframework.security.web.SecurityFilterChain;
@@ -26,17 +28,20 @@ import tech.jhipster.config.JHipsterProperties;
 public class SecurityConfiguration {
 
     private final JHipsterProperties jHipsterProperties;
-    private final OAuth2UserService oauth2UserService;
-    private final OAuth2AuthenticationSuccessHandler oauth2SuccessHandler;
+    private final ObjectProvider<ClientRegistrationRepository> clientRegistrationRepositoryProvider;
+    private final ObjectProvider<OAuth2UserService> oauth2UserServiceProvider;
+    private final ObjectProvider<OAuth2AuthenticationSuccessHandler> oauth2SuccessHandlerProvider;
 
     public SecurityConfiguration(
         JHipsterProperties jHipsterProperties,
-        OAuth2UserService oauth2UserService,
-        OAuth2AuthenticationSuccessHandler oauth2SuccessHandler
+        ObjectProvider<ClientRegistrationRepository> clientRegistrationRepositoryProvider,
+        ObjectProvider<OAuth2UserService> oauth2UserServiceProvider,
+        ObjectProvider<OAuth2AuthenticationSuccessHandler> oauth2SuccessHandlerProvider
     ) {
         this.jHipsterProperties = jHipsterProperties;
-        this.oauth2UserService = oauth2UserService;
-        this.oauth2SuccessHandler = oauth2SuccessHandler;
+        this.clientRegistrationRepositoryProvider = clientRegistrationRepositoryProvider;
+        this.oauth2UserServiceProvider = oauth2UserServiceProvider;
+        this.oauth2SuccessHandlerProvider = oauth2SuccessHandlerProvider;
     }
 
     @Bean
@@ -94,8 +99,18 @@ public class SecurityConfiguration {
                     .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint())
                     .accessDeniedHandler(new BearerTokenAccessDeniedHandler())
             )
-            .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()))
-            .oauth2Login(oauth2 -> oauth2.userInfoEndpoint(u -> u.userService(oauth2UserService)).successHandler(oauth2SuccessHandler));
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()));
+
+        // Only enable OAuth2 login when client registrations are configured.
+        if (clientRegistrationRepositoryProvider.getIfAvailable() != null) {
+            OAuth2UserService oauth2UserService = oauth2UserServiceProvider.getIfAvailable();
+            OAuth2AuthenticationSuccessHandler successHandler = oauth2SuccessHandlerProvider.getIfAvailable();
+            if (oauth2UserService != null && successHandler != null) {
+                http.oauth2Login(oauth2 -> oauth2.userInfoEndpoint(u -> u.userService(oauth2UserService)).successHandler(successHandler));
+            } else {
+                http.oauth2Login(withDefaults());
+            }
+        }
         return http.build();
     }
 
