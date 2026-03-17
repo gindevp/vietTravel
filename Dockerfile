@@ -5,13 +5,11 @@ WORKDIR /app
 
 # Copy pom and download deps first for better caching
 COPY pom.xml ./
-COPY .mvn .mvn
-COPY mvnw ./
-RUN ./mvnw -q -DskipTests dependency:go-offline
+RUN mvn -q -DskipTests dependency:go-offline
 
 # Copy the rest and build production jar
 COPY . .
-RUN ./mvnw -q -Pprod -DskipTests clean package
+RUN mvn -q -Pprod -DskipTests clean package
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
