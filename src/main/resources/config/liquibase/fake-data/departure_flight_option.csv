@@ -1,0 +1,11 @@
+id;extra_price;is_default;departure_id;flight_fare_id
+1;17061.72;true;1;1
+2;20767.63;false;2;2
+3;5534.92;true;3;3
+4;30078.71;true;4;4
+5;3163.33;false;5;5
+6;24638.54;true;6;6
+7;11634.14;false;7;7
+8;14321.26;true;8;8
+9;13862.1;true;9;9
+10;17197.5;false;10;10

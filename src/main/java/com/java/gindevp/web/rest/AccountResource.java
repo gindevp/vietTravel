@@ -7,11 +7,13 @@ import com.java.gindevp.service.MailService;
 import com.java.gindevp.service.UserService;
 import com.java.gindevp.service.dto.AdminUserDTO;
 import com.java.gindevp.service.dto.PasswordChangeDTO;
+import com.java.gindevp.service.dto.SaveAccountDTO;
 import com.java.gindevp.web.rest.errors.*;
 import com.java.gindevp.web.rest.vm.KeyAndPasswordVM;
 import com.java.gindevp.web.rest.vm.ManagedUserVM;
 import jakarta.validation.Valid;
 import java.util.*;
+import java.util.Locale;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -95,15 +97,15 @@ public class AccountResource {
     /**
      * {@code POST  /account} : update the current user information.
      *
-     * @param userDTO the current user information.
+     * @param dto the fields to update (login is taken from the authenticated user).
      * @throws EmailAlreadyUsedException {@code 400 (Bad Request)} if the email is already used.
      * @throws RuntimeException {@code 500 (Internal Server Error)} if the user login wasn't found.
      */
     @PostMapping("/account")
-    public void saveAccount(@Valid @RequestBody AdminUserDTO userDTO) {
+    public void saveAccount(@Valid @RequestBody SaveAccountDTO dto) {
         String userLogin = SecurityUtils.getCurrentUserLogin()
             .orElseThrow(() -> new AccountResourceException("Current user login not found"));
-        Optional<User> existingUser = userRepository.findOneByEmailIgnoreCase(userDTO.getEmail());
+        Optional<User> existingUser = userRepository.findOneByEmailIgnoreCase(dto.getEmail());
         if (existingUser.isPresent() && (!existingUser.orElseThrow().getLogin().equalsIgnoreCase(userLogin))) {
             throw new EmailAlreadyUsedException();
         }
@@ -112,11 +114,12 @@ public class AccountResource {
             throw new AccountResourceException("User could not be found");
         }
         userService.updateUser(
-            userDTO.getFirstName(),
-            userDTO.getLastName(),
-            userDTO.getEmail(),
-            userDTO.getLangKey(),
-            userDTO.getImageUrl()
+            dto.getFirstName(),
+            dto.getLastName(),
+            dto.getEmail(),
+            dto.getLangKey(),
+            dto.getImageUrl(),
+            dto.getImageFile()
         );
     }
 
@@ -141,13 +144,20 @@ public class AccountResource {
      */
     @PostMapping(path = "/account/reset-password/init")
     public void requestPasswordReset(@RequestBody String mail) {
-        Optional<User> user = userService.requestPasswordReset(mail);
+        String normalizedMail = mail == null ? "" : mail.trim().replace("\"", "").toLowerCase(Locale.ROOT);
+        Optional<User> user = userRepository.findOneByEmailIgnoreCase(normalizedMail);
         if (user.isPresent()) {
-            mailService.sendPasswordResetMail(user.orElseThrow());
+            User account = user.orElseThrow();
+            if (account.isActivated()) {
+                userService.requestPasswordReset(normalizedMail).ifPresent(mailService::sendPasswordResetMail);
+            } else {
+                // For non-activated accounts, resend activation email to help the user continue.
+                mailService.sendActivationEmail(account);
+            }
         } else {
             // Pretend the request has been successful to prevent checking which emails really exist
             // but log that an invalid attempt has been made
-            LOG.warn("Password reset requested for non existing mail");
+            LOG.warn("Password reset requested for non existing mail: {}", normalizedMail);
         }
     }
 

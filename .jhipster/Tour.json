@@ -1,0 +1,141 @@
+{
+  "annotations": {
+    "changelogDate": "20260314095438"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "tourCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "region",
+      "fieldType": "TourRegion",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ASIA,AMERICA,EUROPE,AFRICA,AUSTRALIA,MIDDLE_EAST,DOMESTIC"
+    },
+    {
+      "fieldName": "category",
+      "fieldType": "TourCategory",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "TRENDY,SIGNATURE,FLASH_SALE"
+    },
+    {
+      "fieldName": "travelStyle",
+      "fieldType": "TravelStyle",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DISCOVERY,FAMILY,CULINARY,RESORT,CROSS_COUNTRY"
+    },
+    {
+      "fieldName": "durationDays",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "durationNights",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "departurePoint",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "destination",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "overview",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "thingsToKnow",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "cancellationPolicy",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "paymentPolicy",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "refundPolicy",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "termsAndConditions",
+      "fieldType": "TextBlob"
+    },
+    {
+      "fieldName": "basePriceAdult",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "basePriceChild",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "basePriceInfant",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "contactOnlyAbove",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "TourStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DRAFT,PUBLISHED,PAUSED,FULL"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Tour",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "name",
+      "otherEntityName": "agency",
+      "relationshipName": "agency",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "createdBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl",
+  "skipClient": true
+}

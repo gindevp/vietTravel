@@ -1,0 +1,11 @@
+id;method;provider_transaction_ref;amount;paid_at;status;gateway_response;booking_id
+1;VNPAY;whose yearly whoever;10793.09;2026-03-13T12:01:12;SUCCESS;../fake-data/blob/hipster.txt;1
+2;BANK_TRANSFER_QR;punctually;18107.87;2026-03-13T15:33:02;REFUNDED;../fake-data/blob/hipster.txt;2
+3;MOMO;gosh near suddenly;12216.17;2026-03-13T14:42:32;EXPIRED;../fake-data/blob/hipster.txt;3
+4;BANK_TRANSFER_QR;boohoo hmph bin;6832.27;2026-03-13T19:12:54;EXPIRED;../fake-data/blob/hipster.txt;4
+5;VNPAY;pish casement before;38.93;2026-03-14T00:42:40;REFUNDED;../fake-data/blob/hipster.txt;5
+6;MOMO;crooked against;22611.99;2026-03-14T07:23:29;EXPIRED;../fake-data/blob/hipster.txt;6
+7;MOMO;why unaccountably;20052.2;2026-03-13T15:09:40;PENDING;../fake-data/blob/hipster.txt;7
+8;MOMO;questioningly juicy drag;5045.49;2026-03-13T16:19:04;FAILED;../fake-data/blob/hipster.txt;8
+9;BANK_TRANSFER_QR;beneath mystify ugh;10757.94;2026-03-13T10:10:10;FAILED;../fake-data/blob/hipster.txt;9
+10;MOMO;anti;22104.99;2026-03-14T05:28:41;SUCCESS;../fake-data/blob/hipster.txt;10

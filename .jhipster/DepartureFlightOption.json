@@ -1,0 +1,44 @@
+{
+  "annotations": {
+    "changelogDate": "20260314095426"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "extraPrice",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "isDefault",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "DepartureFlightOption",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "departureDate",
+      "otherEntityName": "tourDeparture",
+      "relationshipName": "departure",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "cabinClass",
+      "otherEntityName": "flightFare",
+      "relationshipName": "flightFare",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl",
+  "skipClient": true
+}

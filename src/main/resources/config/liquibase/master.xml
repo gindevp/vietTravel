@@ -11,7 +11,63 @@
     <property name="datetimeType" value="datetime(6)" dbms="mysql"/>
 
     <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095418_added_entity_Agency.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095419_added_entity_Airline.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095420_added_entity_Article.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095421_added_entity_Banner.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095422_added_entity_Booking.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095423_added_entity_BookingStatusHistory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095424_added_entity_ContactRequest.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095425_added_entity_CustomerProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095426_added_entity_DepartureFlightOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095427_added_entity_DepartureRoomOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095428_added_entity_Favorite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095429_added_entity_Flight.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095430_added_entity_FlightFare.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095431_added_entity_GroupDiscountRule.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095432_added_entity_Hotel.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095433_added_entity_HotelImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095434_added_entity_HotelRoom.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095435_added_entity_Passenger.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095436_added_entity_Payment.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095437_added_entity_ReviewMedia.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095438_added_entity_Tour.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095439_added_entity_TourDeparture.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095440_added_entity_TourImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095441_added_entity_TourItineraryDay.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095442_added_entity_TourReview.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260320000000_added_entity_PaymentMethodConfig.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20260314095418_added_entity_constraints_Agency.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095419_added_entity_constraints_Airline.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095420_added_entity_constraints_Article.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095421_added_entity_constraints_Banner.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095422_added_entity_constraints_Booking.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095423_added_entity_constraints_BookingStatusHistory.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095424_added_entity_constraints_ContactRequest.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095425_added_entity_constraints_CustomerProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095426_added_entity_constraints_DepartureFlightOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095427_added_entity_constraints_DepartureRoomOption.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095428_added_entity_constraints_Favorite.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095429_added_entity_constraints_Flight.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095430_added_entity_constraints_FlightFare.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095431_added_entity_constraints_GroupDiscountRule.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095432_added_entity_constraints_Hotel.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095433_added_entity_constraints_HotelImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095434_added_entity_constraints_HotelRoom.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095435_added_entity_constraints_Passenger.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095436_added_entity_constraints_Payment.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095437_added_entity_constraints_ReviewMedia.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095438_added_entity_constraints_Tour.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095439_added_entity_constraints_TourDeparture.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095440_added_entity_constraints_TourImage.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095441_added_entity_constraints_TourItineraryDay.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260314095442_added_entity_constraints_TourReview.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20260315190000_added_table_role_permission.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260316100000_add_role_customer.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260317000000_add_user_image_file.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260318000000_add_article_cover_image.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260319000000_dev_seed_articles.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

@@ -1,0 +1,11 @@
+id;flight_number;departure_airport;arrival_airport;departure_time;arrival_time;status;airline_id
+1;like;across lazy gadzooks;gallivant round;2026-03-13T19:50:36;2026-03-14T05:46:22;SCHEDULED;1
+2;now boo victorious;gulp scotch;boldly amid following;2026-03-13T12:55:18;2026-03-13T18:11:24;SCHEDULED;2
+3;crystallize athwart;nearly;progress;2026-03-13T11:44:43;2026-03-13T22:49:17;DELAYED;3
+4;stack;um demob sonnet;rebound;2026-03-13T12:11:48;2026-03-13T12:15:23;SCHEDULED;4
+5;between phooey that;optimistically;whose concrete;2026-03-13T17:33:37;2026-03-13T15:00:05;DELAYED;5
+6;massive forgery;display scowl;boo;2026-03-14T00:25:37;2026-03-14T09:39:02;DELAYED;6
+7;petty whoa;minus;if contrail;2026-03-14T08:08:29;2026-03-13T22:04:25;INACTIVE;7
+8;happily evenly;deceivingly which bah;as never;2026-03-13T21:57:04;2026-03-14T08:45:17;DELAYED;8
+9;unripe;tame swordfish;tensely with urban;2026-03-13T10:51:09;2026-03-14T09:21:06;CANCELLED;9
+10;phew aha;yuck;sympathetically calmly with;2026-03-14T09:41:19;2026-03-13T13:26:48;SCHEDULED;10

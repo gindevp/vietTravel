@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20260320000000-1" author="cursor">
+        <createTable tableName="payment_method_config">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="method" type="varchar(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="display_name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="description" type="clob"/>
+
+            <column name="icon" type="varchar(20)"/>
+
+            <column name="active" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="sort_order" type="int">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20260320000000-2" author="cursor">
+        <insert tableName="payment_method_config">
+            <column name="method" value="BANK_TRANSFER_QR"/>
+            <column name="display_name" value="Chuyển khoản ngân hàng (QR)"/>
+            <column name="description" value="Khách chuyển khoản qua ngân hàng bằng QR/Thông tin tài khoản."/>
+            <column name="icon" value="🏦"/>
+            <column name="active" valueBoolean="true"/>
+            <column name="sort_order" valueNumeric="10"/>
+        </insert>
+        <insert tableName="payment_method_config">
+            <column name="method" value="MOMO"/>
+            <column name="display_name" value="MoMo"/>
+            <column name="description" value="Ví điện tử MoMo."/>
+            <column name="icon" value="💰"/>
+            <column name="active" valueBoolean="true"/>
+            <column name="sort_order" valueNumeric="20"/>
+        </insert>
+        <insert tableName="payment_method_config">
+            <column name="method" value="VNPAY"/>
+            <column name="display_name" value="VNPay"/>
+            <column name="description" value="Cổng thanh toán VNPay."/>
+            <column name="icon" value="💳"/>
+            <column name="active" valueBoolean="true"/>
+            <column name="sort_order" valueNumeric="30"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
+

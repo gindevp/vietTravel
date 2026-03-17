@@ -92,6 +92,8 @@ management:
 spring:
   application:
     name: vietTravel
+  codec:
+    max-in-memory-size: 20MB
   docker:
     compose:
       enabled: true
@@ -171,6 +173,8 @@ server:
     session:
       cookie:
         http-only: true
+  tomcat:
+    max-http-form-post-size: 20MB
 
 springdoc:
   show-actuator: true
@@ -198,7 +202,7 @@ jhipster:
   #   allow-credentials: true
   #   max-age: 1800
   mail:
-    from: vietTravel@localhost
+    from: ${MAIL_FROM:}
   api-docs:
     default-include-pattern: /api/**
     management-include-pattern: /management/**

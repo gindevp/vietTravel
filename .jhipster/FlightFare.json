@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "changelogDate": "20260314095430"
+  },
+  "applications": "*",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "cabinClass",
+      "fieldType": "CabinClass",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ECONOMY,PREMIUM_ECONOMY,BUSINESS,FIRST_CLASS"
+    },
+    {
+      "fieldName": "fareName",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "basePrice",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required", "min"],
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "baggageInfo",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "fareNote",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "FlightFare",
+  "relationships": [
+    {
+      "otherEntityField": "flightNumber",
+      "otherEntityName": "flight",
+      "relationshipName": "flight",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl",
+  "skipClient": true
+}

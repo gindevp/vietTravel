@@ -1,20 +1,75 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" lang="vi">
   <head>
-    <title th:text="#{email.activation.title}">JHipster activation</title>
+    <title th:text="#{email.activation.title}">Kich hoat tai khoan VietTravel</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <link rel="icon" th:href="@{|${baseUrl}/favicon.ico|}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <body>
-    <p th:text="#{email.activation.greeting(${user.login})}">Dear</p>
-    <p th:text="#{email.activation.text1}">Your JHipster account has been created, please click on the URL below to activate it:</p>
-    <p>
-      <a th:with="url=(@{|${baseUrl}/account/activate?key=${user.activationKey}|})" th:href="${url}" th:text="${url}">Activation link</a>
-    </p>
-    <p>
-      <span th:text="#{email.activation.text2}">Regards, </span>
-      <br />
-      <em th:text="#{email.signature}">JHipster.</em>
-    </p>
+  <body style="margin: 0; padding: 0; background: #f3f6ff; font-family: Arial, Helvetica, sans-serif; color: #1f2937">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background: #f3f6ff; padding: 24px 0">
+      <tr>
+        <td align="center">
+          <table
+            role="presentation"
+            width="640"
+            cellspacing="0"
+            cellpadding="0"
+            style="
+              max-width: 640px;
+              background: #ffffff;
+              border-radius: 16px;
+              overflow: hidden;
+              box-shadow: 0 12px 32px rgba(17, 24, 39, 0.12);
+            "
+          >
+            <tr>
+              <td style="background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%); padding: 24px 28px; color: #ffffff">
+                <h1 style="margin: 0; font-size: 24px; line-height: 1.3">VietTravel</h1>
+                <p style="margin: 8px 0 0 0; font-size: 14px; opacity: 0.95">Kich hoat tai khoan cua ban</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 28px">
+                <p style="margin: 0 0 12px 0; font-size: 16px">Xin chao <strong th:text="${user.login}">user</strong>,</p>
+                <p style="margin: 0 0 18px 0; font-size: 15px; line-height: 1.65">
+                  Tai khoan VietTravel cua ban da duoc tao. Vui long bam nut ben duoi de kich hoat tai khoan.
+                </p>
+                <p style="margin: 0 0 24px 0">
+                  <a
+                    th:with="url=(@{|${baseUrl}/activate?key=${user.activationKey}|})"
+                    th:href="${url}"
+                    style="
+                      display: inline-block;
+                      padding: 12px 20px;
+                      border-radius: 10px;
+                      background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+                      color: #ffffff;
+                      text-decoration: none;
+                      font-weight: 700;
+                    "
+                  >
+                    Kich hoat tai khoan
+                  </a>
+                </p>
+                <p style="margin: 0; font-size: 13px; color: #6b7280; line-height: 1.6">
+                  Neu nut khong hoat dong, sao chep lien ket nay vao trinh duyet:<br />
+                  <span
+                    th:with="url=(@{|${baseUrl}/activate?key=${user.activationKey}|})"
+                    th:text="${url}"
+                    style="word-break: break-all; color: #2563eb"
+                    >Activation link</span
+                  >
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 18px 28px; background: #f8fafc; font-size: 12px; color: #6b7280">
+                VietTravel Team - Cam on ban da dong hanh.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
 </html>

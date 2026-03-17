@@ -9,6 +9,7 @@ import com.java.gindevp.security.AuthoritiesConstants;
 import com.java.gindevp.security.SecurityUtils;
 import com.java.gindevp.service.dto.AdminUserDTO;
 import com.java.gindevp.service.dto.UserDTO;
+import com.java.gindevp.web.rest.errors.BadRequestAlertException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -115,7 +116,7 @@ public class UserService {
         // new user gets registration key
         newUser.setActivationKey(RandomUtil.generateActivationKey());
         Set<Authority> authorities = new HashSet<>();
-        authorityRepository.findById(AuthoritiesConstants.USER).ifPresent(authorities::add);
+        authorityRepository.findById(AuthoritiesConstants.CUSTOMER).ifPresent(authorities::add);
         newUser.setAuthorities(authorities);
         userRepository.save(newUser);
         LOG.debug("Created Information for User: {}", newUser);
@@ -151,6 +152,9 @@ public class UserService {
         user.setResetDate(Instant.now());
         user.setActivated(true);
         if (userDTO.getAuthorities() != null) {
+            if (userDTO.getAuthorities().size() > 1) {
+                throw new BadRequestAlertException("Mỗi user chỉ được gán một role", "userManagement", "oneRoleOnly");
+            }
             Set<Authority> authorities = userDTO
                 .getAuthorities()
                 .stream()
@@ -185,6 +189,9 @@ public class UserService {
                 user.setImageUrl(userDTO.getImageUrl());
                 user.setActivated(userDTO.isActivated());
                 user.setLangKey(userDTO.getLangKey());
+                if (userDTO.getAuthorities() != null && userDTO.getAuthorities().size() > 1) {
+                    throw new BadRequestAlertException("Mỗi user chỉ được gán một role", "userManagement", "oneRoleOnly");
+                }
                 Set<Authority> managedAuthorities = user.getAuthorities();
                 managedAuthorities.clear();
                 userDTO
@@ -218,8 +225,9 @@ public class UserService {
      * @param email     email id of user.
      * @param langKey   language key.
      * @param imageUrl  image URL of user.
+     * @param imageFile image file content (e.g. base64 data URL) of user.
      */
-    public void updateUser(String firstName, String lastName, String email, String langKey, String imageUrl) {
+    public void updateUser(String firstName, String lastName, String email, String langKey, String imageUrl, String imageFile) {
         SecurityUtils.getCurrentUserLogin()
             .flatMap(userRepository::findOneByLogin)
             .ifPresent(user -> {
@@ -229,7 +237,12 @@ public class UserService {
                     user.setEmail(email.toLowerCase());
                 }
                 user.setLangKey(langKey);
-                user.setImageUrl(imageUrl);
+                if (imageUrl != null) {
+                    user.setImageUrl(imageUrl);
+                }
+                if (imageFile != null) {
+                    user.setImageFile(imageFile);
+                }
                 userRepository.save(user);
                 LOG.debug("Changed Information for User: {}", user);
             });

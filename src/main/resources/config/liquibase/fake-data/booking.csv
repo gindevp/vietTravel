@@ -1,0 +1,11 @@
+id;booking_code;contact_name;contact_email;contact_phone;adults;children;infants;total_guests;sub_total;flight_surcharge;hotel_surcharge;discount_amount;total_amount;special_request;expires_at;status;customer_id;tour_id;departure_id
+1;yowza crumble unlike;unbearably familiarize;while regulate;gadzooks;20031;9216;4524;5996;11977.23;32560.57;21929.09;32666.75;11039.17;../fake-data/blob/hipster.txt;2026-03-14T02:56:11;CONFIRMED;1;1;1
+2;handle ah stunning;gah far-flung;moist afford;both whose best-sell;25021;1210;11792;16250;10797.08;6691.51;5194.17;1419.79;6789.02;../fake-data/blob/hipster.txt;2026-03-13T21:11:50;CONFIRMED;2;2;2
+3;provided;iterate pleasant cautiously;joint;configuration mmm th;21773;11668;18909;17476;14126.54;28702.63;32509.61;32106.14;27340.56;../fake-data/blob/hipster.txt;2026-03-13T20:37:04;COMPLETED;1;3;3
+4;weatherize minus qua;deliberately;sheepishly reprove;into;15924;2629;6839;24858;28708.59;31988.23;19766.67;18920;9738.12;../fake-data/blob/hipster.txt;2026-03-13T21:05:21;CANCELLED;2;4;4
+5;pfft;dreamily;hmph than ah;pity once;28834;192;9340;22713;26015.41;32064.81;26090.74;14313.6;22076.34;../fake-data/blob/hipster.txt;2026-03-14T08:32:16;CANCELLED;2;5;5
+6;finally courageously;which;yuck avaricious;yesterday;21804;29148;4349;4924;10719.08;24510.4;14233.18;27645.24;17836.81;../fake-data/blob/hipster.txt;2026-03-14T04:29:56;CONFIRMED;1;6;6
+7;suffocate why;if sedately;candid irritably of;thoughtfully instead;7032;5166;16789;7401;30993.22;3342.47;4117.52;15170.19;4377.66;../fake-data/blob/hipster.txt;2026-03-13T15:12:06;COMPLETED;1;7;7
+8;custody next;joint along whoa;midst glimmer among;wherever headline um;16191;132;5096;4900;23873.1;17368.83;28744.02;21860.09;11753.15;../fake-data/blob/hipster.txt;2026-03-14T05:35:54;COMPLETED;1;8;8
+9;knowingly unused ew;transplant inside case;ideal;illiterate nice;23889;12382;31035;6514;4732.06;654.06;11963.64;20406.02;691.7;../fake-data/blob/hipster.txt;2026-03-13T21:17:20;PAID;2;9;9
+10;incidentally convoke trusty;as;saw;but;22373;20729;481;10492;23289.46;21031.91;25547.55;29779.75;29626.03;../fake-data/blob/hipster.txt;2026-03-14T07:47:38;CANCELLED;2;10;10

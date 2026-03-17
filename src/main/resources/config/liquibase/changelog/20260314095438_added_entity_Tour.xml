@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Tour.
+    -->
+    <changeSet id="20260314095438-1" author="jhipster">
+        <createTable tableName="tour">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1500">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="tour_code" type="varchar(50)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_tour__tour_code" />
+            </column>
+            <column name="region" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="category" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="travel_style" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="duration_days" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="duration_nights" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="departure_point" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="destination" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="overview" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="things_to_know" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="cancellation_policy" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="payment_policy" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="refund_policy" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="terms_and_conditions" type="${clobType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="base_price_adult" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="base_price_child" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="base_price_infant" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="contact_only_above" type="integer">
+                <constraints nullable="false" />
+            </column>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="agency_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="created_by_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20260314095438-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/tour.csv"
+                  separator=";"
+                  tableName="tour"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="name" type="string"/>
+            <column name="tour_code" type="string"/>
+            <column name="region" type="string"/>
+            <column name="category" type="string"/>
+            <column name="travel_style" type="string"/>
+            <column name="duration_days" type="numeric"/>
+            <column name="duration_nights" type="numeric"/>
+            <column name="departure_point" type="string"/>
+            <column name="destination" type="string"/>
+            <column name="overview" type="clob"/>
+            <column name="things_to_know" type="clob"/>
+            <column name="cancellation_policy" type="clob"/>
+            <column name="payment_policy" type="clob"/>
+            <column name="refund_policy" type="clob"/>
+            <column name="terms_and_conditions" type="clob"/>
+            <column name="base_price_adult" type="numeric"/>
+            <column name="base_price_child" type="numeric"/>
+            <column name="base_price_infant" type="numeric"/>
+            <column name="contact_only_above" type="numeric"/>
+            <column name="status" type="string"/>
+            <column name="agency_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

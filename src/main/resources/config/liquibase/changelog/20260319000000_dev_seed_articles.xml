@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Seed dữ liệu mẫu cho dev khi không dùng faker. Chạy khi chưa có article PUBLISHED. -->
+    <changeSet id="20260319000000-1" author="dev" context="dev">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">SELECT COUNT(*) FROM article WHERE article_type IN ('TRAVEL_GUIDE','NEWS') AND status='PUBLISHED'</sqlCheck>
+        </preConditions>
+        <insert tableName="article">
+            <column name="title" value="Top 10 món ăn phải thử khi đến Hà Nội"/>
+            <column name="slug" value="top-10-mon-an-ha-noi"/>
+            <column name="summary" value="Khám phá ẩm thực đường phố Hà Nội"/>
+            <column name="content" value="Từ phở Bát Đàn đến bún chả Hương Liên, khám phá ẩm thực đường phố Hà Nội qua 10 món đặc trưng nhất. Phở là món ăn đầu tiên không thể bỏ qua khi đến Hà Nội."/>
+            <column name="article_type" value="TRAVEL_GUIDE"/>
+            <column name="status" value="PUBLISHED"/>
+            <column name="published_at" valueComputed="now()"/>
+        </insert>
+        <insert tableName="article">
+            <column name="title" value="Hướng dẫn du lịch Phú Quốc tự túc 2026"/>
+            <column name="slug" value="huong-dan-phu-quoc"/>
+            <column name="summary" value="Mọi thông tin cần thiết cho chuyến Phú Quốc"/>
+            <column name="content" value="Phú Quốc là điểm đến lý tưởng cho những ai yêu biển. Đảo ngọc sở hữu những bãi biển đẹp nhất Việt Nam như Bãi Sao, Bãi Dài. Thời điểm đẹp nhất từ tháng 11 đến tháng 4."/>
+            <column name="article_type" value="TRAVEL_GUIDE"/>
+            <column name="status" value="PUBLISHED"/>
+            <column name="published_at" valueComputed="now()"/>
+        </insert>
+        <insert tableName="article">
+            <column name="title" value="Việt Nam lọt top điểm đến hấp dẫn châu Á 2026"/>
+            <column name="slug" value="viet-nam-top-diem-den-chau-a"/>
+            <column name="summary" value="Tạp chí Travel công bố Top 10 điểm đến châu Á"/>
+            <column name="content" value="Việt Nam tiếp tục khẳng định vị thế trên bản đồ du lịch thế giới khi được tạp chí uy tín xếp hạng Top 10 điểm đến hấp dẫn nhất châu Á. Các yếu tố được đánh giá cao bao gồm ẩm thực phong phú, cảnh quan thiên nhiên đa dạng."/>
+            <column name="article_type" value="NEWS"/>
+            <column name="status" value="PUBLISHED"/>
+            <column name="published_at" valueComputed="now()"/>
+        </insert>
+        <insert tableName="article">
+            <column name="title" value="Festival Hoa Đà Lạt 2026 diễn ra tháng 12"/>
+            <column name="slug" value="festival-hoa-da-lat-2026"/>
+            <column name="summary" value="Festival Hoa Đà Lạt quy mô lớn nhất"/>
+            <column name="content" value="Festival Hoa Đà Lạt 2026 dự kiến diễn ra tháng 12 với chủ đề thành phố bốn mùa hoa. Sự kiện có hơn 300 gian hàng và nhiều hoạt động trải nghiệm."/>
+            <column name="article_type" value="NEWS"/>
+            <column name="status" value="PUBLISHED"/>
+            <column name="published_at" valueComputed="now()"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

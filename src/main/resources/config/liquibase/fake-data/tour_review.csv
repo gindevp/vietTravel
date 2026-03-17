@@ -1,0 +1,11 @@
+id;rating;title;content;reply_content;reviewed_at;replied_at;booking_id;tour_id;reviewer_id
+1;2;behind difficult dearly;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T19:41:57;2026-03-14T08:53:34;1;1;1
+2;3;lest freely;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-14T08:52:29;2026-03-14T00:48:35;2;2;2
+3;2;onto hot;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-14T02:24:55;2026-03-14T05:13:44;3;3;1
+4;5;subsidy ouch;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T20:01:32;2026-03-13T22:16:40;4;4;1
+5;2;rarely busy unabashedly;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T19:54:56;2026-03-13T18:00:01;5;5;1
+6;2;scary;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T20:43:57;2026-03-13T14:52:32;6;6;1
+7;4;sans before;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T22:55:29;2026-03-14T08:25:19;7;7;2
+8;4;aw ick debit;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T10:21:34;2026-03-14T06:00:27;8;8;2
+9;5;huzzah quarrelsomely;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T19:15:58;2026-03-14T04:15:04;9;9;1
+10;5;heartbeat vivid;../fake-data/blob/hipster.txt;../fake-data/blob/hipster.txt;2026-03-13T12:00:10;2026-03-13T23:11:45;10;10;2

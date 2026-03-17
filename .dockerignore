@@ -1,0 +1,9 @@
+target
+.git
+.idea
+.vscode
+node_modules
+src/main/webapp/node_modules
+**/*.log
+**/npm-debug.log*
+**/yarn-error.log*

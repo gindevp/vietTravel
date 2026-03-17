@@ -1,0 +1,438 @@
+// =====================
+// ENUMS
+// =====================
+
+enum TourRegion {
+  ASIA,
+  AMERICA,
+  EUROPE,
+  AFRICA,
+  AUSTRALIA,
+  MIDDLE_EAST,
+  DOMESTIC
+}
+
+enum TourCategory {
+  TRENDY,
+  SIGNATURE,
+  FLASH_SALE
+}
+
+enum TravelStyle {
+  DISCOVERY,
+  FAMILY,
+  CULINARY,
+  RESORT,
+  CROSS_COUNTRY
+}
+
+enum TourStatus {
+  DRAFT,
+  PUBLISHED,
+  PAUSED,
+  FULL
+}
+
+enum DepartureStatus {
+  OPEN,
+  CLOSED,
+  FULL
+}
+
+enum AirlineStatus {
+  ACTIVE,
+  INACTIVE
+}
+
+enum FlightStatus {
+  SCHEDULED,
+  DELAYED,
+  CANCELLED,
+  INACTIVE
+}
+
+enum CabinClass {
+  ECONOMY,
+  PREMIUM_ECONOMY,
+  BUSINESS,
+  FIRST_CLASS
+}
+
+enum HotelStatus {
+  ACTIVE,
+  INACTIVE
+}
+
+enum RoomTypeCode {
+  STANDARD,
+  DELUXE,
+  SUITE,
+  OCEAN_VIEW,
+  FAMILY,
+  VILLA
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT,
+  PAID,
+  CONFIRMED,
+  CANCELLED,
+  COMPLETED,
+  EXPIRED
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER_QR,
+  MOMO,
+  VNPAY
+}
+
+enum PaymentStatus {
+  PENDING,
+  SUCCESS,
+  FAILED,
+  EXPIRED,
+  REFUNDED
+}
+
+enum PassengerType {
+  ADULT,
+  CHILD,
+  INFANT
+}
+
+enum ContactType {
+  CONSULTATION,
+  COMPLAINT,
+  INFORMATION
+}
+
+enum ContactStatus {
+  NEW,
+  IN_PROGRESS,
+  RESOLVED,
+  CLOSED
+}
+
+enum ArticleType {
+  TRAVEL_GUIDE,
+  NEWS,
+  ABOUT,
+  TERM,
+  POLICY
+}
+
+enum ArticleStatus {
+  DRAFT,
+  PUBLISHED,
+  ARCHIVED
+}
+
+// =====================
+// ENTITIES
+// =====================
+
+entity Agency {
+  name String required maxlength(255),
+  code String required unique maxlength(50),
+  phone String maxlength(20),
+  email String maxlength(100),
+  address String maxlength(500),
+  active Boolean required
+}
+
+entity CustomerProfile {
+  fullName String required maxlength(100),
+  phone String maxlength(20),
+  dateOfBirth LocalDate,
+  gender String maxlength(20),
+  address String maxlength(500),
+  avatar ImageBlob
+}
+
+entity Tour {
+  name String required maxlength(255),
+  tourCode String required unique maxlength(50),
+  region TourRegion required,
+  category TourCategory required,
+  travelStyle TravelStyle required,
+  durationDays Integer required min(1),
+  durationNights Integer required min(0),
+  departurePoint String required maxlength(255),
+  destination String required maxlength(255),
+  overview TextBlob,
+  thingsToKnow TextBlob,
+  cancellationPolicy TextBlob,
+  paymentPolicy TextBlob,
+  refundPolicy TextBlob,
+  termsAndConditions TextBlob,
+  basePriceAdult BigDecimal required min(0),
+  basePriceChild BigDecimal required min(0),
+  basePriceInfant BigDecimal min(0),
+  contactOnlyAbove Integer required min(1),
+  status TourStatus required
+}
+
+entity TourImage {
+  image ImageBlob required,
+  caption String maxlength(255),
+  sortOrder Integer required min(0)
+}
+
+entity TourDeparture {
+  departureDate LocalDate required,
+  returnDate LocalDate required,
+  capacity Integer required min(1),
+  bookedSeats Integer required min(0),
+  status DepartureStatus required
+}
+
+entity TourItineraryDay {
+  dayNumber Integer required min(1),
+  title String required maxlength(255),
+  description TextBlob required,
+  meals String maxlength(255),
+  accommodation String maxlength(255),
+  image ImageBlob
+}
+
+entity GroupDiscountRule {
+  minGuests Integer required min(1),
+  maxGuests Integer min(1),
+  discountPercent BigDecimal required min(0) max(100),
+  active Boolean required
+}
+
+entity Airline {
+  code String required unique maxlength(20),
+  name String required maxlength(255),
+  country String maxlength(100),
+  description TextBlob,
+  logo ImageBlob,
+  status AirlineStatus required
+}
+
+entity Flight {
+  flightNumber String required maxlength(30),
+  departureAirport String required maxlength(255),
+  arrivalAirport String required maxlength(255),
+  departureTime Instant required,
+  arrivalTime Instant required,
+  status FlightStatus required
+}
+
+entity FlightFare {
+  cabinClass CabinClass required,
+  fareName String maxlength(100),
+  basePrice BigDecimal required min(0),
+  baggageInfo String maxlength(255),
+  fareNote TextBlob
+}
+
+entity Hotel {
+  code String unique maxlength(30),
+  name String required maxlength(255),
+  city String required maxlength(255),
+  address String required maxlength(500),
+  starRating Integer required min(1) max(5),
+  description TextBlob,
+  status HotelStatus required
+}
+
+entity HotelRoom {
+  roomCode String maxlength(30),
+  roomType RoomTypeCode required,
+  roomName String required maxlength(255),
+  maxGuests Integer required min(1),
+  amenities TextBlob,
+  pricePerNight BigDecimal required min(0),
+  totalRooms Integer required min(0),
+  availableRooms Integer required min(0)
+}
+
+entity HotelImage {
+  image ImageBlob required,
+  caption String maxlength(255),
+  sortOrder Integer required min(0)
+}
+
+// Service options available per departure (not global per tour)
+entity DepartureFlightOption {
+  extraPrice BigDecimal required min(0),
+  isDefault Boolean required
+}
+
+entity DepartureRoomOption {
+  extraPrice BigDecimal required min(0),
+  isDefault Boolean required
+}
+
+entity Booking {
+  bookingCode String required unique maxlength(50),
+  contactName String required maxlength(100),
+  contactEmail String required maxlength(100),
+  contactPhone String required maxlength(20),
+  adults Integer required min(0),
+  children Integer required min(0),
+  infants Integer required min(0),
+  totalGuests Integer required min(1),
+  subTotal BigDecimal required min(0),
+  flightSurcharge BigDecimal required min(0),
+  hotelSurcharge BigDecimal required min(0),
+  discountAmount BigDecimal required min(0),
+  totalAmount BigDecimal required min(0),
+  specialRequest TextBlob,
+  expiresAt Instant,
+  status BookingStatus required
+}
+
+entity BookingStatusHistory {
+  fromStatus BookingStatus required,
+  toStatus BookingStatus required,
+  changedAt Instant required,
+  note String maxlength(1000)
+}
+
+entity Passenger {
+  fullName String required maxlength(100),
+  gender String maxlength(20),
+  dateOfBirth LocalDate,
+  passportNumber String maxlength(50),
+  passengerType PassengerType required
+}
+
+entity Payment {
+  method PaymentMethod required,
+  providerTransactionRef String maxlength(100),
+  amount BigDecimal required min(0),
+  paidAt Instant,
+  status PaymentStatus required,
+  gatewayResponse TextBlob
+}
+
+entity Favorite {
+  createdAt Instant required
+}
+
+entity TourReview {
+  rating Integer required min(1) max(5),
+  title String maxlength(255),
+  content TextBlob,
+  replyContent TextBlob,
+  reviewedAt Instant required,
+  repliedAt Instant
+}
+
+entity ReviewMedia {
+  image ImageBlob required,
+  caption String maxlength(255),
+  sortOrder Integer required min(0)
+}
+
+entity Article {
+  title String required maxlength(255),
+  slug String required unique maxlength(255),
+  summary String maxlength(1000),
+  content TextBlob required,
+  articleType ArticleType required,
+  status ArticleStatus required,
+  publishedAt Instant
+}
+
+entity Banner {
+  title String maxlength(255),
+  image ImageBlob required,
+  targetUrl String maxlength(500),
+  sortOrder Integer required min(0),
+  active Boolean required
+}
+
+entity ContactRequest {
+  fullName String required maxlength(100),
+  email String required maxlength(100),
+  phone String maxlength(20),
+  subject String maxlength(255),
+  message TextBlob required,
+  contactType ContactType required,
+  status ContactStatus required,
+  responseText TextBlob,
+  respondedAt Instant
+}
+
+// =====================
+// RELATIONSHIPS
+// =====================
+
+relationship OneToOne {
+  CustomerProfile{user(login)} to User with builtInEntity
+  TourReview{booking(bookingCode) required} to Booking
+}
+
+relationship ManyToOne {
+  Agency{owner(login) required} to User with builtInEntity
+
+  Tour{agency(name) required} to Agency
+  Tour{createdBy(login)} to User with builtInEntity
+
+  TourImage{tour(name) required} to Tour
+  TourDeparture{tour(name) required} to Tour
+  TourItineraryDay{tour(name) required} to Tour
+  GroupDiscountRule{tour(name) required} to Tour
+
+  Airline{agency(name) required} to Agency
+  Flight{airline(name) required} to Airline
+  FlightFare{flight(flightNumber) required} to Flight
+
+  Hotel{agency(name) required} to Agency
+  HotelRoom{hotel(name) required} to Hotel
+  HotelImage{hotel(name) required} to Hotel
+
+  DepartureFlightOption{departure(departureDate) required} to TourDeparture
+  DepartureFlightOption{flightFare(cabinClass) required} to FlightFare
+  DepartureRoomOption{departure(departureDate) required} to TourDeparture
+  DepartureRoomOption{hotelRoom(roomName) required} to HotelRoom
+
+  Booking{customer(login) required} to User with builtInEntity
+  Booking{tour(name) required} to Tour
+  Booking{departure(departureDate) required} to TourDeparture
+  Booking{selectedDepartureFlightOption(id)} to DepartureFlightOption
+  Booking{selectedDepartureRoomOption(id)} to DepartureRoomOption
+
+  BookingStatusHistory{booking(bookingCode) required} to Booking
+  BookingStatusHistory{changedBy(login)} to User with builtInEntity
+
+  Passenger{booking(bookingCode) required} to Booking
+  Payment{booking(bookingCode) required} to Booking
+
+  Favorite{customer(login) required} to User with builtInEntity
+  Favorite{tour(name) required} to Tour
+
+  TourReview{tour(name) required} to Tour
+  TourReview{reviewer(login) required} to User with builtInEntity
+  ReviewMedia{review(rating) required} to TourReview
+
+  Article{agency(name)} to Agency
+  Article{author(login)} to User with builtInEntity
+  Banner{agency(name)} to Agency
+  Banner{createdBy(login)} to User with builtInEntity
+
+  ContactRequest{customer(login)} to User with builtInEntity
+  ContactRequest{handledBy(login)} to User with builtInEntity
+}
+
+// =====================
+// OPTIONS
+// =====================
+
+// backend only
+skipClient Agency, CustomerProfile, Tour, TourImage, TourDeparture, TourItineraryDay, GroupDiscountRule, Airline, Flight, FlightFare, Hotel, HotelRoom, HotelImage, DepartureFlightOption, DepartureRoomOption, Booking, BookingStatusHistory, Passenger, Payment, Favorite, TourReview, ReviewMedia, Article, Banner, ContactRequest
+
+// dto + service
+dto Agency, CustomerProfile, Tour, TourImage, TourDeparture, TourItineraryDay, GroupDiscountRule, Airline, Flight, FlightFare, Hotel, HotelRoom, HotelImage, DepartureFlightOption, DepartureRoomOption, Booking, BookingStatusHistory, Passenger, Payment, Favorite, TourReview, ReviewMedia, Article, Banner, ContactRequest with mapstruct
+service Agency, CustomerProfile, Tour, TourImage, TourDeparture, TourItineraryDay, GroupDiscountRule, Airline, Flight, FlightFare, Hotel, HotelRoom, HotelImage, DepartureFlightOption, DepartureRoomOption, Booking, BookingStatusHistory, Passenger, Payment, Favorite, TourReview, ReviewMedia, Article, Banner, ContactRequest with serviceImpl
+
+// pagination for large lists
+paginate Tour, TourDeparture, Airline, Flight, Hotel, HotelRoom, DepartureFlightOption, DepartureRoomOption, Booking, Payment, TourReview, Article, ContactRequest with pagination
+
+// criteria filtering for search screens
+filter Tour, TourDeparture, Airline, Flight, Hotel, HotelRoom, DepartureFlightOption, DepartureRoomOption, Booking, Payment, TourReview, Article, ContactRequest
