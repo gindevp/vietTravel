@@ -20,5 +20,6 @@ ENV SPRING_PROFILES_ACTIVE=prod
 COPY --from=build /app/target/*.jar /app/app.jar
 
 EXPOSE 8080
-CMD ["java", "-jar", "/app/app.jar"]
+# Ensure we always bind to Railway's injected PORT (or fall back to 8080).
+CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
 
