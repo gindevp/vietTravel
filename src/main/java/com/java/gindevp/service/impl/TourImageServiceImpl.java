@@ -88,6 +88,18 @@ public class TourImageServiceImpl implements TourImageService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<TourImageDTO> findByTourId(Long tourId, Pageable pageable) {
+        LOG.debug("Request to get TourImages for tourId : {}", tourId);
+        return tourImageRepository
+            .findPageByTourId(tourId, pageable)
+            .getContent()
+            .stream()
+            .map(tourImageMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
+    }
+
+    @Override
     public void delete(Long id) {
         LOG.debug("Request to delete TourImage : {}", id);
         tourImageRepository.deleteById(id);

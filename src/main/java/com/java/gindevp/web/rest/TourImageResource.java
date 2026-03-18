@@ -14,6 +14,7 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.jhipster.web.util.HeaderUtil;
@@ -155,6 +156,17 @@ public class TourImageResource {
         LOG.debug("REST request to get TourImage : {}", id);
         Optional<TourImageDTO> tourImageDTO = tourImageService.findOne(id);
         return ResponseUtil.wrapOrNotFound(tourImageDTO);
+    }
+
+    /**
+     * {@code GET  /tour-images/by-tour} : get TourImages of a given tour.
+     *
+     * The public FE should use this instead of fetching all tour-images.
+     */
+    @GetMapping("/by-tour")
+    public List<TourImageDTO> getTourImagesByTourId(@RequestParam("tourId") Long tourId, Pageable pageable) {
+        LOG.debug("REST request to get TourImages by tourId : {}", tourId);
+        return tourImageService.findByTourId(tourId, pageable);
     }
 
     /**

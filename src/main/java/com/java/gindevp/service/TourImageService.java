@@ -58,6 +58,15 @@ public interface TourImageService {
     Optional<TourImageDTO> findOne(Long id);
 
     /**
+     * Get TourImages for a specific tour id.
+     *
+     * @param tourId tour id
+     * @param pageable paging information
+     * @return list of tour images for that tour
+     */
+    List<TourImageDTO> findByTourId(Long tourId, Pageable pageable);
+
+    /**
      * Delete the "id" tourImage.
      *
      * @param id the id of the entity.

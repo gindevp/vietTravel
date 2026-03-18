@@ -37,4 +37,10 @@ public interface TourImageRepository extends JpaRepository<TourImage, Long> {
 
     @Query("select tourImage from TourImage tourImage left join fetch tourImage.tour where tourImage.id =:id")
     Optional<TourImage> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        value = "select tourImage from TourImage tourImage left join fetch tourImage.tour where tourImage.tour.id = :tourId order by tourImage.sortOrder asc",
+        countQuery = "select count(tourImage) from TourImage tourImage where tourImage.tour.id = :tourId"
+    )
+    Page<TourImage> findPageByTourId(@Param("tourId") Long tourId, Pageable pageable);
 }
